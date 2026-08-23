@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Footer } from '../components/Footer';
 import { trackEvent, usePageView } from '../utils/analytics';
+import { VideoTestimonial } from '../components/VideoTestimonial';
 
 const ctaTarget = '/diagnostic-temps-collectifs/experience';
 
@@ -114,6 +115,12 @@ export default function DiagnosticLanding() {
           </div>
         </div>
       </SectionShell>
+
+      <section className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <VideoTestimonial />
+        </div>
+      </section>
 
       <SectionShell className="bg-[#fff5ef]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

@@ -2,6 +2,7 @@ import { CheckCircle, ExternalLink, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { Footer } from '../components/Footer';
+import { VideoTestimonial } from '../components/VideoTestimonial';
 
 const recentMissions = [
   {
@@ -147,6 +148,9 @@ export default function References() {
           <h2 className="text-2xl font-bold text-gray-900 mb-12">
             Preuves sociales
           </h2>
+          <div className="mb-12">
+            <VideoTestimonial />
+          </div>
           <div className="space-y-8">
             {recentMissions.map((mission, index) => (
               <article

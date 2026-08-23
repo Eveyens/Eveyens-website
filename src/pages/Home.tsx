@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { FlipCard } from '../components/FlipCard';
 import { EvyiaSection } from '../components/EvyiaSection';
 import { Footer } from '../components/Footer';
+import { VideoTestimonial } from '../components/VideoTestimonial';
 
 export default function Home() {
   const [showEvyiaPopup, setShowEvyiaPopup] = useState(false);
@@ -137,6 +138,13 @@ export default function Home() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Retour d'expérience — preuve sociale visible dès l'accueil */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <VideoTestimonial compact showReferencesLink />
         </div>
       </section>
 
