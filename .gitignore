@@ -30,3 +30,6 @@ dist-ssr
 
 # Documentation interne n8n (ne doit pas partir sur GitHub)
 n8n/
+
+# Réglages locaux de l’éditeur
+.codex/

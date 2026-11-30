@@ -1,8 +1,8 @@
 import { Target, Lightbulb, Brain, Users, MessageCircle, Palette, BarChart, Eye, FileSearch } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO } from '../../components/SEO';
 import { FlipCard } from '../components/FlipCard';
 import { EvyiaSection } from '../components/EvyiaSection';
-import { Footer } from '../components/Footer';
+import { Footer } from '../../components/Footer';
 
 const mainServices = [
   {
@@ -109,13 +109,13 @@ export default function Services() {
   return (
     <div className="min-h-screen bg-white pt-20">
       <SEO
-        title="Services de Eveyens | Coaching et Facilitation"
+        title="Nos expertises | Eveyens"
         description="Découvrez nos services de coaching professionnel et facilitation d'intelligence collective pour développer l'autonomie et la coopération en entreprise."
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="lg:text-center">
           <h1 className="text-3xl font-extrabold text-secondary-900 sm:text-4xl">
-            Nos Services
+            Nos expertises
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
             Nous créons des dispositifs de coaching professionnel et de facilitation qui mobilisent l'Intelligence Collective, alignent les équipes sur des enjeux clés et engagent chacun dans des actions concrètes.

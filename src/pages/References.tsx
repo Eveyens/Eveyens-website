@@ -1,281 +1,103 @@
-import { CheckCircle, ExternalLink, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
 import { Footer } from '../components/Footer';
-import { VideoTestimonial } from '../components/VideoTestimonial';
+import { SEO } from '../components/SEO';
 
-const recentMissions = [
-  {
-    title: "EDF Hydro — Rencontres SMB",
-    description: "Conception et animation d'un grand séminaire multi-équipes pour co-construire des solutions concrètes face aux enjeux opérationnels. Mobilisation de l'intelligence collective grâce à des méthodes de dialogue profond et d'engagement.",
-    year: "2025",
-    link: "https://www.linkedin.com/posts/elena-chilova-piron-pcc_engagement-collaboration-leadership-activity-7304876779402354691-i8-L?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFKCPEABbi4cViMyEgIxB0sl8YLissAc1KY",
-    imageUrl: "/image/edf-smb.webp",
-    category: "Grand Groupe",
-    tags: ["Intelligence Collective", "Séminaire", "Engagement"],
-  },
-  {
-    title: "EDF Hydro — CODIR GEH",
-    description: "Accompagnement du Comité de Direction dans l'amélioration de ses modes de fonctionnement collectifs. Travail sur la cohésion, la prise de décision partagée et l'alignement stratégique des membres.",
-    year: "2024",
-    link: "https://bit.ly/3vlR4hc",
-    imageUrl: "/image/codir-geh.webp",
-    category: "Direction",
-    tags: ["Coaching d'équipe", "CODIR", "Cohésion"],
-  },
-  {
-    title: "Ville de Bezons",
-    description: "Programme de développement des compétences managériales destiné aux cadres de la collectivité. Sessions de co-développement et ateliers pratiques pour renforcer le leadership participatif dans le secteur public.",
-    year: "2024",
-    link: "https://bit.ly/3K79wxS",
-    imageUrl: "/image/ville-bezons.webp",
-    category: "Secteur Public",
-    tags: ["Management", "Co-développement", "Secteur Public"],
-  },
-  {
-    title: "MIEPEEC Maroc",
-    description: "Programme « Direction Femmes » pour le développement du leadership de 100 femmes cadres à travers un parcours de coaching collectif et individuel. Un programme transformateur alliant intelligence collective et accompagnement personnalisé.",
-    year: "2023",
-    link: "https://bit.ly/3HeSXj0",
-    imageUrl: "/image/miepeec-maroc.webp",
-    category: "Leadership",
-    tags: ["Leadership Féminin", "Coaching", "International"],
-  },
-  {
-    title: "EDF Hydro — Business Unit",
-    description: "Conception et animation de séminaires stratégiques pour le CODIR et le CODIR Élargi autour de la vision 2030. Facilitation de temps forts de réflexion collective pour aligner les équipes dirigeantes sur les grandes orientations.",
-    year: "2023",
-    link: "https://bit.ly/46UIgfo",
-    imageUrl: "/image/business-unite.webp",
-    category: "Stratégie",
-    tags: ["Vision", "Stratégie", "Facilitation"],
-  },
-  {
-    title: "Chicanrie",
-    description: "Ateliers de découverte et de formation pour appréhender les conflits interpersonnels et collectifs. Outillage des participants pour transformer les tensions en leviers de coopération et de dialogue constructif.",
-    year: "2023",
-    link: "https://bit.ly/49cRncy",
-    imageUrl: "/image/chicanrie.webp",
-    category: "Formation",
-    tags: ["Gestion des conflits", "Formation", "Médiation"],
-  },
-  {
-    title: "EDF Hydro",
-    description: "Conception et déploiement d'un cursus de professionnalisation des encadrants. Programme structuré visant à renforcer les postures managériales et développer les compétences de leadership dans un contexte industriel exigeant.",
-    year: "2022",
-    link: "http://bit.ly/40mbgKm",
-    imageUrl: "/image/edf-hydro.webp",
-    category: "Développement",
-    tags: ["Professionnalisation", "Management", "Encadrants"],
-  },
-];
-
-const testimonials = [
-  {
-    quote: "Elena a su créer les conditions d'un dialogue constructif qui nous a permis de débloquer des situations complexes et de retrouver une dynamique collective.",
-    author: "Directeur Général",
-    company: "Groupe industriel international",
-  },
-  {
-    quote: "Son approche pragmatique et bienveillante a transformé notre façon de travailler ensemble. Les résultats sont tangibles.",
-    author: "Responsable RH",
-    company: "PME technologique",
-  },
-  {
-    quote: "Grâce à son expertise en intelligence collective, nous avons pu mobiliser 200+ collaborateurs autour d'un projet commun.",
-    author: "Chef de projet",
-    company: "Administration publique",
-  },
-];
-
-const achievements = [
-  "Plus de 500 personnes accompagnées en sessions collectives",
-  "20 ans d'expérience en coaching professionnel",
-  "Coaching Augmenté à l'IA (outils de coaching, agents IA)",
-  "Certifications reconnues (ICF PCC, MBA EM Lyon, Master PNL...)",
-  "Membre de La Boétie Partners",
-  "Accompagnement de transformations majeures",
-];
-
-const categoryColors: Record<string, string> = {
-  "Grand Groupe": "bg-blue-100 text-blue-700",
-  "Direction": "bg-indigo-100 text-indigo-700",
-  "Secteur Public": "bg-green-100 text-green-700",
-  "Leadership": "bg-purple-100 text-purple-700",
-  "Stratégie": "bg-orange-100 text-orange-700",
-  "Formation": "bg-red-100 text-red-700",
-  "Développement": "bg-teal-100 text-teal-700",
+type Testimonial = {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  offerLink: string;
+  video?: string;
 };
 
+const testimonials: Testimonial[] = [
+  {
+    id: 'codir',
+    label: 'CODIR multisite',
+    title: 'Faire évoluer la façon dont un CODIR travaille ensemble.',
+    description: 'Amaury de Bonnaventure, directeur EDF Hydro – Vallée de la Dordogne, revient sur l’accompagnement du CODIR du GEH Dordogne.',
+    offerLink: '/offres/organisations-multisites',
+    video: '/video/retour-experience-codir-geh.mp4',
+  },
+  {
+    id: 'leadership',
+    label: 'Femmes & leadership',
+    title: 'Des parcours pour faire grandir le leadership des femmes.',
+    description: 'Découvrez notre accompagnement des femmes dans leurs responsabilités et leurs pratiques managériales.',
+    offerLink: '/offres/femmes-manageuses',
+  },
+  {
+    id: 'ia',
+    label: 'Intelligence artificielle',
+    title: 'Explorer ensemble les usages concrets de l’IA.',
+    description: 'Découvrez comment nous associons intelligence collective et expertise technique pour explorer les usages de l’IA.',
+    offerLink: '/offres/intelligence-artificielle',
+  },
+];
+
+const projects = [
+  { category: 'Collectif de direction', title: 'EDF Hydro — CODIR GEH Dordogne', text: 'Accompagnement du comité de direction autour de ses modes de fonctionnement, de la cohésion et de la prise de décision collective.', activity: '7176219897121693699', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_notre-collectif-du-comit%C3%A9-de-direction-activity-7176219897121693699-f9Jr' },
+  { category: 'Leadership des femmes', title: 'Direction Femmes — Maroc', text: 'Un programme de développement du leadership de 100 femmes cadres, associant coaching collectif et individuel.', activity: '7020640153299791872', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_directionfemmes-leadership-maroc-activity-7020640153299791872-0_RK' },
+  { category: 'Intelligence collective', title: 'EDF Hydro — Rencontres SMB', text: 'Conception et animation d’un séminaire multi-équipes pour faire émerger des solutions face aux enjeux opérationnels.', activity: '7304876779402354691', link: 'https://www.linkedin.com/posts/elena-chilova-piron-pcc_engagement-collaboration-leadership-activity-7304876779402354691-i8-L' },
+  { category: 'Vision stratégique', title: 'EDF Hydro — Business Unit', text: 'Conception et animation de séminaires stratégiques autour de la vision 2030 pour le CODIR et le CODIR élargi.', activity: '7122831661288812544', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_xavier-mourrat-directeur-du-gmh-alpes-activity-7122831661288812544-0b65' },
+  { category: 'Gestion des conflits', title: 'Chicanrie', text: 'Ateliers de découverte et de formation pour appréhender les conflits interpersonnels et collectifs.', activity: '7111960029385175040', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_la-chicanrie-venue-du-canada-propose-activity-7111960029385175040-B7Ro' },
+  { category: 'Développement managérial', title: 'EDF Hydro — Encadrants', text: 'Conception et déploiement d’un cursus de professionnalisation des encadrants.', activity: '7001445299030233088', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_les-collactifs-apr%C3%A8s-un-an-de-parcours-activity-7001445299030233088-cV0r' },
+  { category: 'Management', title: 'Ville de Bezons', text: 'Un programme de développement des compétences managériales, avec des ateliers et des temps de co-développement.', activity: '7186014898139611137', link: 'https://fr.linkedin.com/posts/elena-chilova-piron-pcc_intellegencecollective-villedebezons-cr%C3%A9ativit%C3%A9-activity-7186014898139611137-LQ8j' },
+];
+
 export default function References() {
+  const [activeId, setActiveId] = useState(testimonials[0].id);
+  const selected = testimonials.find(item => item.id === activeId) ?? testimonials[0];
+
   return (
-    <div className="min-h-screen bg-white pt-20">
-      <SEO
-        title="Références de Eveyens | Coaching et Facilitation"
-        description="Découvrez les témoignages et références de nos clients satisfaits par nos services de coaching professionnel et facilitation d'intelligence collective."
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
-            Nos Missions
-          </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
-            Des accompagnements sur-mesure pour des organisations qui font confiance à l'intelligence collective.
-          </p>
+    <div className="new-site inner-page info-page references-page">
+      <SEO title="Références | Eveyens" description="Découvrez les accompagnements et retours d’expérience Eveyens." />
+      <section className="page-intro references-intro wrap">
+        <Link className="back-link" to="/">Accueil / Références</Link>
+        <div className="references-intro-grid">
+          <div className="references-intro-copy">
+            <h1>Nos références,<br /><em>leurs témoignages.</em></h1>
+            <div className="references-heading-rule" aria-hidden="true" />
+            <p>Découvrez les personnes et les organisations qui ont fait confiance à Eveyens, à travers leurs témoignages et les missions menées ensemble.</p>
+            <div className="references-intro-actions"><a className="button button-dark" href="#temoignages">Voir les témoignages <ArrowUpRight size={17} /></a><a className="text-link" href="#missions">Explorer les missions <ArrowUpRight size={17} /></a></div>
+          </div>
+          <figure className="references-intro-visual"><img src="/image/references-linkedin/7304876779402354691.webp" alt="Moments d’échanges lors des Rencontres Savoie Mont Blanc d’EDF Hydro" /><figcaption>Rencontres Savoie Mont Blanc · EDF Hydro</figcaption></figure>
         </div>
+      </section>
 
-        {/* Chiffres clés */}
-        <section className="mb-20">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { value: "500+", label: "Personnes accompagnées" },
-              { value: "20 ans", label: "d'expérience" },
-              { value: "3–500", label: "Participants par session" },
-              { value: "ICF PCC", label: "Certifiée" },
-            ].map(({ value, label }) => (
-              <div key={label} className="text-center bg-orange-50 rounded-2xl py-8 px-4">
-                <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">{value}</div>
-                <div className="text-sm text-gray-600">{label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Missions — liste illustrée */}
-        <section className="mb-20">
-          <h2 className="text-2xl font-bold text-gray-900 mb-12">
-            Preuves sociales
-          </h2>
-          <div className="mb-12">
-            <VideoTestimonial />
-          </div>
-          <div className="space-y-8">
-            {recentMissions.map((mission, index) => (
-              <article
-                key={index}
-                className="group flex flex-col md:flex-row gap-6 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden"
-              >
-                {/* Image */}
-                <div className="md:w-56 md:shrink-0 h-48 md:h-auto overflow-hidden">
-                  <img
-                    src={mission.imageUrl}
-                    loading="lazy"
-                    alt={mission.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                {/* Contenu */}
-                <div className="flex flex-col justify-between p-6 flex-1">
-                  <div>
-                    {/* Badges */}
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${categoryColors[mission.category] ?? 'bg-gray-100 text-gray-600'}`}>
-                        {mission.category}
-                      </span>
-                      <span className="text-xs text-gray-400 font-medium">{mission.year}</span>
-                    </div>
-
-                    {/* Titre */}
-                    <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-orange-600 transition-colors">
-                      {mission.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                      {mission.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {mission.tags.map((tag) => (
-                        <span key={tag} className="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-md">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Lien */}
-                  <a
-                    href={mission.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 hover:text-orange-700 transition-colors"
-                  >
-                    En savoir plus
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Témoignages */}
-        <section className="mb-20 bg-gray-50 py-16 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl font-bold text-gray-900 text-center mb-12">
-              Ce que disent nos clients
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial, index) => (
-                <div key={index} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-                  <p className="text-gray-600 italic text-lg leading-relaxed mb-6">
-                    « {testimonial.quote} »
-                  </p>
-                  <div className="border-t pt-4">
-                    <p className="font-semibold text-gray-900">{testimonial.author}</p>
-                    <p className="text-sm text-gray-500">{testimonial.company}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Informations */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-12">
-            Quelques repères
-          </h2>
-          <div className="bg-gradient-to-r from-orange-50 to-yellow-50 p-8 rounded-2xl">
-            <div className="grid md:grid-cols-2 gap-5">
-              {achievements.map((achievement, index) => (
-                <div key={index} className="flex items-start space-x-3">
-                  <CheckCircle className="w-5 h-5 text-orange-500 mt-0.5 shrink-0" />
-                  <span className="text-gray-700">{achievement}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA bas de page */}
-        <div className="text-center bg-gray-900 rounded-2xl p-10">
-          <p className="text-white text-xl font-semibold mb-2">Vous avez un projet ?</p>
-          <p className="text-gray-400 mb-6">Discutons de vos enjeux et construisons quelque chose ensemble.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a
-              href="https://calendly.com/eveyens/rdv_mieux-vous-comprendre"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-7 py-3 rounded-lg transition-colors"
-            >
-              Prendre rendez-vous <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link
-              to="/services"
-              className="inline-flex items-center justify-center gap-2 border border-gray-600 hover:border-white text-gray-300 hover:text-white font-semibold px-7 py-3 rounded-lg transition-colors"
-            >
-              Voir nos services
-            </Link>
+      <section className="references-testimonials wrap" id="temoignages" aria-labelledby="testimonials-title">
+        <div className="references-testimonials-heading">
+          <div><h2 id="testimonials-title">Ils partagent<br /><em>leur expérience.</em></h2><p>Découvrez les retours d’expérience liés à nos accompagnements.</p></div>
+          <div className="testimonials-selector" aria-label="Choisir un accompagnement">
+            {testimonials.map(item => <button key={item.id} type="button" className={`testimonial-button testimonial-button--${item.id}`} aria-pressed={selected.id === item.id} onClick={() => setActiveId(item.id)}>{item.label}</button>)}
           </div>
         </div>
+        <div className={`testimonial-feature testimonial-feature--${selected.id}`}>
+          <div className="testimonial-copy"><h3>{selected.title}</h3><p>{selected.description}</p><Link className="text-link" to={selected.offerLink}>Découvrir l’offre <ArrowUpRight size={18} /></Link></div>
+          <div className="testimonial-media" key={selected.id}>
+            {selected.video ? <video controls playsInline preload="metadata" aria-label="Retour d’expérience d’Amaury de Bonnaventure sur le CODIR du GEH Dordogne"><source src={selected.video} type="video/mp4" />Votre navigateur ne permet pas la lecture de cette vidéo.</video> : <div className="testimonial-awaiting"><span className="testimonial-awaiting-icon" aria-hidden="true"><Play size={24} /></span><p>Témoignage vidéo à venir</p></div>}
+          </div>
+        </div>
+      </section>
 
-      </div>
+      <section className="wrap references-projects" id="missions" aria-labelledby="projects-title">
+        <div className="references-projects-heading"><h2 id="projects-title">Des missions,<br /><em>des expériences partagées.</em></h2><p>Retrouvez quelques accompagnements Eveyens et les publications LinkedIn qui les racontent.</p></div>
+        <div className="references-project-grid">
+          {projects.map(project => <article className="reference-project" id={`mission-${project.activity}`} key={project.activity}>
+            <div className="reference-project-copy"><span>{project.category}</span><h3>{project.title}</h3><p>{project.text}</p></div>
+            <div className="linkedin-post">
+              <a className="linkedin-post-media" href={project.link} target="_blank" rel="noreferrer" aria-label={`Voir la publication LinkedIn : ${project.title}`}>
+                <img src={`/image/references-linkedin/${project.activity}.webp`} alt="" loading="lazy" />
+              </a>
+              <iframe src={`https://www.linkedin.com/embed/feed/update/urn:li:activity:${project.activity}`} title={`Publication LinkedIn : ${project.title}`} loading="lazy" allowFullScreen />
+            </div>
+            <a className="reference-post-link" href={project.link} target="_blank" rel="noreferrer">Voir la publication sur LinkedIn <ArrowUpRight size={16} /></a>
+          </article>)}
+        </div>
+      </section>
       <Footer />
     </div>
   );
