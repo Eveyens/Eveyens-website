@@ -1,29 +1,33 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import DiagnosticCampaignHeader from './components/DiagnosticCampaignHeader';
 import { ScrollToTop } from './components/ScrollToTop';
 import Home from './pages/Home';
 import About from './pages/About';
-import { OfferDetail } from './pages/Offers';
+import Services from './pages/Services';
 import References from './pages/References';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
+import DiagnosticLanding from './pages/DiagnosticLanding';
+import DiagnosticExperience from './pages/DiagnosticExperience';
 
 function AppShell() {
+  const { pathname } = useLocation();
+  const isDiagnosticCampaign = pathname.startsWith('/diagnostic-temps-collectifs');
+
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
+      {isDiagnosticCampaign ? <DiagnosticCampaignHeader /> : <Navbar />}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/approche" element={<Navigate to="/about#approche" replace />} />
-          <Route path="/services" element={<Navigate to="/#offres" replace />} />
-          <Route path="/offres/:slug" element={<OfferDetail />} />
-          <Route path="/expertises" element={<Navigate to="/about#expertises" replace />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/references" element={<References />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
-          <Route path="/diagnostic-temps-collectifs/*" element={<Navigate to="/" replace />} />
+          <Route path="/diagnostic-temps-collectifs" element={<DiagnosticLanding />} />
+          <Route path="/diagnostic-temps-collectifs/experience" element={<DiagnosticExperience />} />
         </Routes>
       </main>
     </div>

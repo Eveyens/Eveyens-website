@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://eveyens.com/</loc>
+    <loc>https://eveyens.fr/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://eveyens.com/about</loc>
+    <loc>https://eveyens.fr/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://eveyens.com/offres/organisations-multisites</loc><priority>0.8</priority></url>
-  <url><loc>https://eveyens.com/offres/femmes-manageuses</loc><priority>0.8</priority></url>
-  <url><loc>https://eveyens.com/offres/intelligence-artificielle</loc><priority>0.8</priority></url>
   <url>
-    <loc>https://eveyens.com/references</loc>
+    <loc>https://eveyens.fr/services</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eveyens.fr/references</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eveyens.com/contact</loc>
+    <loc>https://eveyens.fr/contact</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://eveyens.com/privacy</loc>
+    <loc>https://eveyens.fr/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

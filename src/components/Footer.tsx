@@ -1,5 +1,48 @@
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-export function Footer({ compact = false }: { compact?: boolean }) {
-  return <footer className={`site-footer ${compact ? 'site-footer--compact' : ''}`}><div className="wrap"><div className="footer-top" id="contact"><div>{compact ? <h2>Parlons de <span>vos enjeux.</span></h2> : <><p className="footer-kicker">Et si on avançait ensemble ?</p><h2>Les belles transformations<br/><span>commencent ici.</span></h2></>}</div><Link className="button button-light" to="/contact">Parlons de votre projet <ArrowUpRight size={18}/></Link></div><div className="footer-columns"><div><Link className="brand brand-light" to="/">eveyens<span>.</span></Link><p>Faire grandir les personnes.<br/>Faire avancer les organisations.</p></div><div><strong>Explorer</strong><Link to="/#offres">Nos offres</Link><Link to="/about#approche">Notre approche</Link><Link to="/references">Références</Link><Link to="/about">À propos</Link></div><div><strong>Nos accompagnements</strong><Link to="/offres/organisations-multisites">CODIR multisite</Link><Link to="/offres/femmes-manageuses">Femmes & leadership</Link><Link to="/offres/intelligence-artificielle">Intelligence artificielle</Link></div><div><strong>Restons en lien</strong><a href="mailto:elena.chilova@orange.fr">elena.chilova@orange.fr</a><a href="https://www.linkedin.com/in/elena-chilova-piron-pcc" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Eveyens</span><Link to="/privacy">Politique de confidentialité</Link></div></div></footer>;
+
+export function Footer() {
+  return (
+    <footer className="bg-gray-900 text-white py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <img
+            src="/image/logo-eveyens.webp"
+            loading="lazy"
+            alt="Eveyens"
+            className="h-16 w-auto brightness-0 invert opacity-90"
+          />
+          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+            {[
+              { to: '/about', label: 'À propos' },
+              { to: '/services', label: 'Services' },
+              { to: '/references', label: 'Références' },
+              { to: '/contact', label: 'Contact' },
+            ].map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className="text-gray-300 hover:text-white font-medium transition-colors"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <a
+            href="https://calendly.com/eveyens/rdv_mieux-vous-comprendre"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors whitespace-nowrap"
+          >
+            Prendre rendez-vous
+          </a>
+        </div>
+        <div className="mt-8 pt-8 border-t border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+          <p>© {new Date().getFullYear()} Eveyens. Tous droits réservés.</p>
+          <Link to="/privacy" className="hover:text-white transition-colors">
+            Politique de confidentialité
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
 }

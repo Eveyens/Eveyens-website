@@ -1,6 +1,106 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Mail, Linkedin, Phone, Calendar } from 'lucide-react';
 import { Footer } from '../components/Footer';
-import { SEO } from '../components/SEO';
-export default function Contact(){const [searchParams]=useSearchParams();const requestedOffer=searchParams.get('offre');const initialMessage=searchParams.get('demande') === 'audit' && requestedOffer === 'Intelligence artificielle' ? 'Je souhaite bénéficier de l’audit IA offert pour mon organisation.' : '';const offerOptions=['Une question générale','CODIR multisite','Femmes & leadership','Intelligence artificielle'];const initialOffer=requestedOffer && offerOptions.includes(requestedOffer) ? requestedOffer : 'Une question générale';const [prepared,setPrepared]=useState(false);function prepareEmail(event:FormEvent<HTMLFormElement>){event.preventDefault();const data=new FormData(event.currentTarget);const subject=`Contact Eveyens — ${data.get('offre')}`;const body=`Bonjour,\n\n${data.get('message')}\n\n${data.get('nom')}\n${data.get('email')}`;window.location.href=`mailto:elena.chilova@orange.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;setPrepared(true)}return <div className="new-site inner-page info-page contact-surface"><SEO title="Contact | Eveyens" description="Parlons de vos enjeux et imaginons ensemble la suite."/><section className="contact-page wrap"><div><Link to="/" className="back-link">Accueil / Contact</Link><h1>Une idée, un enjeu, <em>une envie d’avancer ?</em></h1><div className="contact-heading-rule underline-shine" aria-hidden="true"/><p>Parlons de votre situation, de vos questions et de ce que nous pourrions construire ensemble.</p><form className="contact-form" onSubmit={prepareEmail}><h2>Écrivez-nous.</h2><label>Votre nom<input name="nom" required autoComplete="name" /></label><label>Votre adresse e-mail<input name="email" type="email" required autoComplete="email" /></label><label>Votre sujet<select name="offre" defaultValue={initialOffer}><option>Une question générale</option><option>CODIR multisite</option><option>Femmes & leadership</option><option>Intelligence artificielle</option></select></label><label>Votre message<textarea name="message" rows={5} defaultValue={initialMessage} required /></label><button className="button button-dark" type="submit">Préparer mon message <ArrowUpRight size={18}/></button><p className="form-help">Votre messagerie s’ouvrira avec le message prérempli. Vous pourrez le relire et l’envoyer.</p>{prepared && <p className="form-status" role="status">Si votre messagerie s’est ouverte, vérifiez le message puis envoyez-le.</p>}</form></div><div className="contact-panel"><h2>Commençons<br/>par échanger.</h2><p>Choisissez le moyen le plus simple pour vous.</p><a className="button button-dark" href="https://calendly.com/eveyens/rdv_mieux-vous-comprendre" target="_blank" rel="noreferrer">Prendre rendez-vous <ArrowUpRight size={18}/></a><div className="contact-lines"><a href="mailto:elena.chilova@orange.fr">elena.chilova@orange.fr <ArrowUpRight size={18}/></a><a href="tel:+33661230635">+33 6 61 23 06 35 <ArrowUpRight size={18}/></a><a href="https://www.linkedin.com/in/elena-chilova-piron-pcc" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={18}/></a></div></div></section><Footer/></div>}
+
+export default function Contact() {
+  return (
+    <div className="min-h-screen bg-white pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="text-center mb-16">
+          <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            Contactez-nous
+          </h1>
+          <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+            Discutons de vos besoins et objectifs en matière de coaching professionnel et de facilitation d'intelligence collective.
+          </p>
+        </div>
+
+        {/* Section Réservation */}
+        <div className="mb-20">
+          <div className="bg-gradient-to-r from-orange-50 to-yellow-50 p-8 rounded-lg text-center">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Réservez un appel découverte gratuit
+            </h2>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+              30 minutes pour faire connaissance et comprendre vos enjeux. Un moment privilégié pour explorer ensemble comment nous pouvons vous accompagner.
+            </p>
+            <a
+              href="https://calendly.com/eveyens/rdv_mieux-vous-comprendre"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-semibold"
+            >
+              <Calendar className="w-5 h-5 mr-2" />
+              Réserver un créneau
+            </a>
+          </div>
+        </div>
+
+        {/* Informations de contact */}
+        <div className="max-w-lg mx-auto space-y-8">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Informations de contact
+            </h2>
+            <p className="text-gray-600 mb-8">
+              N'hésitez pas à nous contacter directement pour discuter de vos besoins en coaching, facilitation ou accompagnement d'équipe.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="flex items-start space-x-4">
+              <Phone className="h-6 w-6 text-orange-500 mt-1 shrink-0" />
+              <div>
+                <h3 className="text-base font-medium text-gray-900">Téléphone</h3>
+                <a
+                  href="tel:+33661230635"
+                  className="mt-1 text-gray-600 hover:text-orange-500 transition-colors"
+                >
+                  +33 6 61 23 06 35
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start space-x-4">
+              <Mail className="h-6 w-6 text-orange-500 mt-1 shrink-0" />
+              <div>
+                <h3 className="text-base font-medium text-gray-900">Email</h3>
+                <a
+                  href="mailto:elena.chilova@orange.fr"
+                  className="mt-1 text-gray-600 hover:text-orange-500 transition-colors"
+                >
+                  elena.chilova@orange.fr
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start space-x-4">
+              <Linkedin className="h-6 w-6 text-orange-500 mt-1 shrink-0" />
+              <div>
+                <h3 className="text-base font-medium text-gray-900">LinkedIn</h3>
+                <a
+                  href="https://www.linkedin.com/in/elena-chilova-piron-pcc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 text-gray-600 hover:text-orange-500 transition-colors"
+                >
+                  Voir mon profil LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 bg-orange-50 rounded-lg">
+            <h3 className="text-base font-medium text-gray-900 mb-2">
+              Disponibilité
+            </h3>
+            <p className="text-gray-600">
+              Nous répondons généralement aux demandes sous 24-48 heures ouvrées.
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <Footer />
+    </div>
+  );
+}

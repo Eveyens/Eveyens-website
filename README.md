@@ -1,44 +1,94 @@
-# Site Eveyens
+# Eveyens Website
 
-Site vitrine Eveyens : coaching, facilitation et intelligence collective. Il présente trois offres : CODIR multisite, femmes et leadership, intelligence artificielle et Evyia.
+Site web professionnel pour Eveyens - Coaching et Intelligence Collective
 
-## Démarrer
+## 🎯 À propos
 
-Prérequis : Node.js et npm.
+Site vitrine présentant les services de coaching professionnel et de facilitation d'intelligence collective d'Elena CHILOVA PIRON.
+
+## 🚀 Technologies
+
+- **React 18** avec TypeScript
+- **Vite** pour le build et le développement 
+- **Tailwind CSS** pour le styling
+- **Lucide React** pour les icônes
+- **EmailJS** pour l'envoi d'emails
+
+## 📁 Structure du projet
+
+```
+src/
+├── components/           # Composants réutilisables
+│   ├── Navbar.tsx       # Navigation principale
+│   └── ContactButton.tsx # Bouton de contact flottant
+├── pages/               # Pages principales
+│   ├── Home.tsx         # Page d'accueil
+│   ├── About.tsx        # À propos
+│   ├── Services.tsx     # Services
+│   ├── References.tsx   # Références et témoignages
+│   └── Contact.tsx      # Contact
+├── App.tsx              # Composant principal
+├── main.tsx             # Point d'entrée
+└── index.css            # Styles globaux
+```
+
+## 🔧 Scripts disponibles
 
 ```bash
-npm install
+# Développement
 npm run dev
-```
 
-Le serveur de développement affiche son adresse locale dans le terminal.
-
-## Vérifier le projet
-
-```bash
-npm run lint
-npx tsc --noEmit -p tsconfig.app.json
+# Build de production
 npm run build
+
+# Aperçu du build
 npm run preview
+
+# Linting
+npm run lint
 ```
 
-Le site est une application React et TypeScript construite avec Vite. Le dossier `dist/` contient le résultat de la compilation. Le fichier `public/_redirects` configure le retour vers l’application pour les routes côté navigateur sur les hébergements compatibles.
+## 🎨 Charte graphique
 
-## Organisation
+- **Couleurs principales** : Orange (#f97316) et Jaune (#eab308)
+- **Police** : Système par défaut (optimisé pour la performance)
+- **Design** : Moderne, propre et responsive
 
-- `src/pages/` : accueil, pages d’offres, références, présentation, contact et confidentialité.
-- `src/components/` : navigation, pied de page, panneaux d’offres, animation d’accueil et parcours interactifs.
-- `src/index.css` : styles communs et propres aux pages.
-- `src/legacy/` : anciennes pages et leurs composants, conservés hors des routes actives.
-- `public/image/` et `public/video/` : médias utilisés par le site.
-- `DESIGN.md` et `PRODUCT.md` : repères visuels et contexte du site.
+## 📧 Configuration EmailJS
 
-Les anciennes adresses du diagnostic des temps collectifs redirigent vers l’accueil. Les anciennes pages Services et Approche sont conservées dans `src/legacy/`, mais ne sont pas accessibles comme pages indépendantes.
+Pour activer l'envoi d'emails via le formulaire de contact, configurez les clés dans `src/pages/Contact.tsx` :
 
-## Contact et parcours interactifs
+```typescript
+await emailjs.send(
+  'YOUR_SERVICE_ID',    // Remplacer par votre Service ID
+  'YOUR_TEMPLATE_ID',   // Remplacer par votre Template ID
+  // ...
+  'YOUR_PUBLIC_KEY'     // Remplacer par votre Public Key
+);
+```
 
-Le formulaire de contact prépare un message dans la messagerie du visiteur ; il ne l’envoie pas automatiquement. Le bouton de demande d’audit IA préremplit le sujet et le message.
+## 🚀 Déploiement
 
-Les trois parcours interactifs des offres sont des **prototypes côté interface** : ils affichent un aperçu personnalisé mais ne collectent pas les coordonnées et n’envoient aucun e-mail. Leur mise en service nécessite un circuit d’envoi et de traitement à définir.
+Le projet est optimisé pour un déploiement statique sur :
+- Netlify
+- Vercel 
+- GitHub Pages
+- Tout hébergeur de sites statiques
 
-Les variables locales et la documentation interne du dossier `n8n/` sont exclues de Git. Le contenu de ce dossier est conservé localement et n’est pas requis pour compiler le site.
+## 📝 Fonctionnalités
+
+- ✅ Navigation SPA (Single Page Application)
+- ✅ Design responsive mobile-first
+- ✅ Formulaire de contact avec validation
+- ✅ Intégration EmailJS
+- ✅ Optimisé pour les performances
+- ✅ SEO-friendly
+- ✅ Accessibilité (ARIA labels)
+
+## 👥 Contact
+
+Elena CHILOVA PIRON  
+Coach Professionnel et Facilitatrice en Intelligence Collective  
+📧 elena.chilova@orange.fr  
+📱 +33 6 61 23 06 35  
+🔗 [LinkedIn](https://www.linkedin.com/in/elena-chilova-piron-pcc)
